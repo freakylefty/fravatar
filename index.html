@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mandelbrot Seed Studio</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="intro">
+        <p class="eyebrow">A deterministic fractal generator</p>
+        <h1>Mandelbrot Seed Studio</h1>
+        <p>Use one seed to shape the fractal and another to choose its colours. The same values always produce the same image.</p>
+        <nav class="page-nav" aria-label="Generator pages">
+          <a href="commits.html">Explore a GitHub repository’s recent commits →</a>
+        </nav>
+      </header>
+
+      <form id="generator-form" class="controls">
+        <label>
+          Fractal seed
+          <input id="state-seed" name="stateSeed" type="text" value="infinite coastline" required>
+        </label>
+        <label>
+          Palette seed
+          <input id="palette-seed" name="paletteSeed" type="text" value="blue hour" required>
+        </label>
+        <div class="dimensions">
+          <label>
+            Width
+            <input id="width" name="width" type="number" min="1" max="2000" value="800" required>
+          </label>
+          <label>
+            Height
+            <input id="height" name="height" type="number" min="1" max="2000" value="520" required>
+          </label>
+        </div>
+        <div class="generation-options">
+          <label>
+            Boredom threshold (%)
+            <input id="boring-threshold" name="boringThreshold" type="number" min="0" max="100" step="1" value="25" required>
+            <span class="option-hint">Retry when similar shades cover this share or more.</span>
+          </label>
+          <label>
+            Retry limit
+            <input id="retry-limit" name="maxRetries" type="number" min="0" max="12" step="1" value="4" required>
+            <span class="option-hint">Additional attempts if the image looks too uniform.</span>
+          </label>
+        </div>
+        <button type="submit">Generate image</button>
+      </form>
+
+      <section class="result" aria-live="polite">
+        <div id="status" class="status">Enter your seeds and generate a fractal.</div>
+        <div id="image-frame" class="image-frame">
+          <p class="placeholder">Your Mandelbrot image will appear here.</p>
+        </div>
+        <footer id="image-details" class="image-details" aria-label="Image inputs and render details" hidden>
+          <dl>
+            <div>
+              <dt>Fractal seed</dt>
+              <dd id="detail-state-seed"></dd>
+            </div>
+            <div>
+              <dt>Palette seed</dt>
+              <dd id="detail-palette-seed"></dd>
+            </div>
+            <div>
+              <dt>Image size</dt>
+              <dd id="detail-dimensions"></dd>
+            </div>
+            <div>
+              <dt>Boredom threshold</dt>
+              <dd id="detail-boring-threshold"></dd>
+            </div>
+            <div>
+              <dt>Pixel iterations</dt>
+              <dd id="detail-iterations"></dd>
+            </div>
+            <div>
+              <dt>Iterations per pixel</dt>
+              <dd id="detail-iteration-limit"></dd>
+            </div>
+            <div>
+              <dt>Retry limit</dt>
+              <dd id="detail-retry-limit"></dd>
+            </div>
+            <div>
+              <dt>Render attempts</dt>
+              <dd id="detail-attempts"></dd>
+            </div>
+          </dl>
+        </footer>
+        <a id="download" class="download" hidden download="mandelbrot.png">Download PNG</a>
+      </section>
+      <footer class="privacy-note">Generated locally in your browser. No data leaves this page.</footer>
+    </main>
+    <script src="mandelbrot.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

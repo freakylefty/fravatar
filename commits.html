@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Commit Fractals | Mandelbrot Seed Studio</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="intro">
+        <p class="eyebrow">A deterministic fractal generator</p>
+        <h1>Commit Fractals</h1>
+        <p>Turn the 10 most recent commits in a public GitHub repository into a table of fractals.</p>
+        <nav class="page-nav" aria-label="Generator pages">
+          <a href="index.html">← Back to the seed generator</a>
+        </nav>
+      </header>
+
+      <form id="repository-form" class="repo-form">
+        <div class="repo-field">
+          <label for="repository">Public GitHub repository</label>
+          <input id="repository" name="repository" type="text" placeholder="microsoft/Analytics-Hub" autocomplete="off" required>
+        </div>
+        <button type="submit">Load recent commits</button>
+        <div class="repo-field repo-token-field">
+          <label for="github-token">Optional GitHub token</label>
+          <input id="github-token" name="githubToken" type="password" autocomplete="off" aria-describedby="github-token-hint">
+          <span id="github-token-hint" class="option-hint">Used only for requests to api.github.com; this page does not save it. A token without write permissions is sufficient for public repositories.</span>
+        </div>
+      </form>
+
+      <section class="commit-results" aria-live="polite">
+        <p id="repo-status" class="status">Enter a repository in owner/name format.</p>
+        <div class="commit-table-wrap">
+          <table class="commit-table">
+            <thead>
+              <tr>
+                <th scope="col">Fractal</th>
+                <th scope="col">Commit</th>
+                <th scope="col">Author</th>
+                <th scope="col">Commit message</th>
+              </tr>
+            </thead>
+            <tbody id="commit-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="privacy-note">Commit data is fetched from GitHub’s public API. Fractals are generated locally in your browser.</footer>
+    </main>
+    <script src="mandelbrot.js"></script>
+    <script src="commits.js"></script>
+  </body>
+</html>
