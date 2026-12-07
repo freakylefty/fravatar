@@ -213,11 +213,16 @@ input:focus {
 
 .commit-message {
   min-width: 260px;
+  display: -webkit-box;
   color: #d7d9e3;
   font-size: 0.88rem;
   line-height: 1.55;
+  overflow: hidden;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
 }
 
 button {
